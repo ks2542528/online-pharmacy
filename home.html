@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="jumbotron p-4 bg-light rounded">
+  <h1 class="display-6">Buy Medicines and Essentials</h1>
+  <p class="lead">Search and order medicines, book appointments and lab tests.</p>
+</div>
+
+<h4 class="mt-4">Browse by Health Conditions</h4>
+<div class="row">
+  {% for c in categories %}
+  <div class="col-md-3 mb-3">
+    <a class="card p-3 text-decoration-none text-dark" href="{% url 'category' c.id %}">
+      <div class="card-body text-center">
+        <div class="mb-2">{{ c.icon }}</div>
+        <h6>{{ c.name }}</h6>
+      </div>
+    </a>
+  </div>
+  {% empty %}
+  <p>No categories yet. Add some from admin.</p>
+  {% endfor %}
+</div>
+
+<h4 class="mt-4">Featured Medicines</h4>
+<div class="row">
+  {% for m in medicines %}
+  <div class="col-md-3 mb-3">
+    <div class="card h-100">
+      {% if m.image %}
+      <img src="{{ m.image.url }}" class="card-img-top" alt="{{ m.name }}">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ m.name }}</h5>
+        <p class="card-text">₹{{ m.price }}</p>
+        <a href="{% url 'medicine_detail' m.id %}" class="btn btn-sm btn-success">View</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No medicines yet. Add via admin.</p>
+  {% endfor %}
+</div>
+{% endblock %}

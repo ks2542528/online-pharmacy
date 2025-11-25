@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Doctors</h3>
+<div class="row">
+  {% for d in doctors %}
+  <div class="col-md-4 mb-3">
+    <div class="card p-3">
+      <h5>{{ d.name }}</h5>
+      <p>{{ d.specialization }}</p>
+    </div>
+  </div>
+  {% empty %}
+  <p>No doctors yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Lab Tests</h3>
+<div class="row">
+  {% for t in tests %}
+  <div class="col-md-4 mb-3">
+    <div class="card p-3">
+      <h5>{{ t.test_name }}</h5>
+      <p>₹{{ t.price }}</p>
+    </div>
+  </div>
+  {% empty %}
+  <p>No lab tests available.</p>
+  {% endfor %}
+</div>
+{% endblock %}

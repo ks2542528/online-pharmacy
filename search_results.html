@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>Search results for "{{ q }}"</h4>
+<div class="row">
+  {% for m in medicines %}
+    <div class="col-md-3 mb-3">
+      <div class="card p-2">
+        <h6>{{ m.name }}</h6>
+        <p>₹{{ m.price }}</p>
+        <a href="{% url 'medicine_detail' m.id %}" class="btn btn-sm btn-success">View</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>No results found.</p>
+  {% endfor %}
+</div>
+{% endblock %}
